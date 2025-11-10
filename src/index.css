@@ -1,0 +1,259 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 11%;
+
+    --primary: 145 55% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 212 63% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 14 100% 60%;
+    --accent-foreground: 0 0% 100%;
+    
+    --tennis-green: 145 55% 35%;
+    --court-blue: 212 63% 42%;
+    --energy-orange: 14 100% 60%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 14 100% 54%;
+
+    --radius: 0.5rem;
+    
+    --dark-bg: 0 0% 11%;
+    --navy: 215 25% 15%;
+
+    /* Category Gradient Colors */
+    --gradient-ecommerce: linear-gradient(135deg, hsl(243, 78%, 72%) 0%, hsl(258, 62%, 57%) 100%);
+    --gradient-healthcare: linear-gradient(135deg, hsl(310, 94%, 82%) 0%, hsl(352, 87%, 65%) 100%);
+    --gradient-automotive: linear-gradient(135deg, hsl(203, 99%, 65%) 0%, hsl(186, 100%, 50%) 100%);
+    --gradient-food: linear-gradient(135deg, hsl(145, 73%, 59%) 0%, hsl(168, 89%, 60%) 100%);
+    --gradient-express: linear-gradient(135deg, hsl(343, 94%, 80%) 0%, hsl(48, 99%, 63%) 100%);
+    --gradient-warehousing: linear-gradient(135deg, hsl(184, 63%, 50%) 0%, hsl(257, 63%, 29%) 100%);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 11%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 145 55% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 212 63% 42%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 25% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 14 100% 60%;
+    --accent-foreground: 0 0% 100%;
+    
+    --tennis-green: 145 55% 35%;
+    --court-blue: 212 63% 42%;
+    --energy-orange: 14 100% 60%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 14 100% 54%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    line-height: 1.7;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.3;
+  }
+  
+  p {
+    line-height: 1.7;
+  }
+}
+
+/* Loading Animation Keyframes */
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes route-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes milestone-light {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes truck-journey {
+  0% {
+    left: 0%;
+    transform: translateY(-50%) translateX(-8px);
+  }
+  100% {
+    left: 100%;
+    transform: translateY(-50%) translateX(-100%);
+  }
+}
+
+@keyframes wheel-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes motion-lines {
+  0% {
+    opacity: 0.6;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes dust-cloud {
+  0% {
+    opacity: 0.3;
+    transform: scale(1) translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5) translateX(-15px);
+  }
+}
+
+/* Fade in animation */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Project Card Hover Effects */
+.project-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+}
